@@ -5,6 +5,22 @@ Todos los cambios importantes en este proyecto serán documentados en este archi
 Este proyecto sigue versionado semántico (SemVer) y el formato de [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
 ---
+## [1.3.0] - 2026-12-11
+### Added
+* Se agrega la clase `com.ferbo.sgp.cron.business.AusenciasBL` que contiene la lógica de negocio para generar las ausencias de los empleados.
+* Se agrega la clase `com.ferbo.sgp.cron.business.DiaDescansoBL` que contiene la lógica de negocio para generar los días de descanso semanales de los empleados.
+* Se agrega la clase `com.ferbo.sgp.cron.business.DiaNoLaboralBL` que contiene la lógica de negocio para generar los días de descanso (obligatorio y no obligatorio) de los empleados.
+* Se agrega la clase `com.ferbo.sgp.cron.business.EmpleadoBL` que contiene la lógica de negocio para la búsqueda de empleados activos en el sistema SGP, determinación de sus días de descanso, entre otros métodos utilitarios.
+* Se agrega la clase `com.ferbo.sgp.cron.business.VacacionesBL` que contiene la lógica de negocio para la generación de los periodos laborales y los días de vacaciones que cada empleado tiene derecho al término de cada periodo laboral.
+* Se agrega la clase `com.ferbo.sgp.cron.dao.EmpleadoDAO`, que implementa un método personalizado para cargar información del empleado con la información de sus periodos anuales de vacaciones y su información empresarial.
+
+### Changed
+* Se actualiza la dependencia `sgp-core` de la versión 0.2.0 a la versión 1.0.0.
+* Se elimina la lógica de negocio que se encontraba en la clase `com.ferbo.sgp.cron.jobs.JobAusencias` para trasladarla a la clase `com.ferbo.sgp.cron.business.AusenciasBL`.
+* Se elimina la lógica de negocio que se encontraba en la clase `com.ferbo.sgp.cron.jobs.JobDiaDescanso` para trasladarla a la clase `com.ferbo.sgp.cron.business.DiaDescansoBL`.
+* Se elimina la lógica de negocio que se encontraba en la clase `com.ferbo.sgp.cron.jobs.JobNoLaboral` para trasladarla a la clase `com.ferbo.sgp.cron.business.DiaNoLaboralBL`.
+* Se elimina la lógica de negocio que se encontraba en la clase `com.ferbo.sgp.cron.jobs.JobVacaciones` para trasladarla a la clase `com.ferbo.sgp.cron.business.VacacionesBL`.
+
 
 ## [1.2.0] - 2026-11-17
 ### Added
