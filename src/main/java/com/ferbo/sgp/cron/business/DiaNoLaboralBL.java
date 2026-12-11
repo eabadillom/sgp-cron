@@ -110,10 +110,10 @@ public class DiaNoLaboralBL {
 						empleado.getNumero(), fecha, registro.get().getStatus().getDescripcion()));
 			
 			if(empleado.getDatoEmpresarial().getHoraEntrada() == null)
-				throw new SGPException("El empleado debe tener configurada su hora de entrada.");
+				throw new SGPException(String.format("El empleado %s debe tener configurada su hora de entrada.", empleado.getNumero()));
 			
 			if(empleado.getDatoEmpresarial().getHoraSalida() == null)
-				throw new SGPException("El empleado debe tener configurada su hora de salida.");
+				throw new SGPException(String.format("El empleado %s debe tener configurada su hora de salida.", empleado.getNumero()));
 			
 			LocalTime lHoraEntrada = empleado.getDatoEmpresarial().getHoraEntrada();
 			LocalTime lHoraSalida = empleado.getDatoEmpresarial().getHoraSalida();
