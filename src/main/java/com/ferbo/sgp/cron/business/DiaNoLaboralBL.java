@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -103,6 +104,10 @@ public class DiaNoLaboralBL {
 		
 		try {
 			asistenciaDAO = new AsistenciaDAO();
+			Optional<Asistencia> registro = asistenciaDAO.buscar(empleado, fecha);
+			if(registro.isPresent())
+				throw new SGPException(String.format("El empleado ya cuenta con un registro de asistencia: %s, %s, %s",
+						empleado.getNumero(), fecha, registro.get().getStatus().getDescripcion()));
 			
 			if(empleado.getDatoEmpresarial().getHoraEntrada() == null)
 				throw new SGPException("El empleado debe tener configurada su hora de entrada.");
