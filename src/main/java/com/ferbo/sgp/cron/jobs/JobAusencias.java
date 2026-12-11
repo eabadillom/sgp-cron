@@ -10,9 +10,9 @@ import org.quartz.JobExecutionException;
 
 import com.ferbo.sgp.cron.business.AusenciasBL;
 
-/**Este Job debe verificar las ausencias del día anterior. Si un empleado no tiene
+/**<p>Este Job debe verificar las ausencias del día anterior. Si un empleado no tiene
  * información en la tabla det_registro del día anterior, el proceso agrega un
- * registro con status de AUSENCIA.
+ * registro con status de AUSENCIA.</p>
  */
 public class JobAusencias implements Job {
 

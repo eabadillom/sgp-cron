@@ -91,7 +91,7 @@ public class DiaDescansoBL {
 			
 			asistenciaDAO.guardar(asistencia);
 			
-			log.info("Registro de descanso generado para el empleado {}", empleado.getNumero());
+			log.info("Registro de descanso generado para el empleado {} - {}", empleado.getNumero(), fecha);
 			
 		} catch (SGPException ex) {
 			log.warn("Problema para generar el día de descanso del empleado {}", empleado.getNumero(), ex);
