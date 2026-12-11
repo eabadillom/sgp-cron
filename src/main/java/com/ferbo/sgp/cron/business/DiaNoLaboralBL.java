@@ -130,6 +130,8 @@ public class DiaNoLaboralBL {
 			
 			asistenciaDAO.guardar(asistencia);
 			
+			log.info("Dia no laboral registrado: {} - {} - {}", empleado.getNumero(), fecha, status.getDescripcion());
+			
 		} catch(SGPException ex) {
 			log.warn("{}", ex.getMessage());
 		} catch(Exception ex) {

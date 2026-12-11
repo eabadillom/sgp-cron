@@ -103,7 +103,7 @@ public class AusenciasBL {
 			ausencia.setFechaSalida(lFechaHoraSalida);
 			
 			asistenciaDAO.guardar(ausencia);
-			log.info("Registro de ausencia generado: {}", ausencia);
+			log.info("Registro de ausencia generado: {} - {}", empleado.getNumero(), fecha);
 			
 		} catch(Exception ex) {
 			log.error("Problema para generar el registro de ausencia del empleado.");
