@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -47,14 +48,12 @@ public class DiaNoLaboralBL {
 	}
 	
 	private void generarDescansosObligatorios(LocalDate fecha) {
-		AsistenciaDAO asistenciaDAO;
 		AsistenciaStatusDAO statusAsistenciaDAO;
 		AsistenciaStatus statusObligatorio;
 		EmpleadoBL empleadoBO;
 		List<Empleado> empleados;
 		
 		try {
-			asistenciaDAO = new AsistenciaDAO();
 			statusAsistenciaDAO = new AsistenciaStatusDAO();
 			statusObligatorio = statusAsistenciaDAO.buscarPorCodigo(AsistenciaStatus.ST_REG_DESCANSO_OBLIGATORIO);
 			
@@ -62,24 +61,9 @@ public class DiaNoLaboralBL {
 			empleadoBO = new EmpleadoBL();
 			empleados = empleadoBO.buscarActivos(fecha);
 			
-			
-			
 			for(Empleado empleado : empleados) {
 				
-				LocalTime lHoraEntrada = empleado.getDatoEmpresarial().getHoraEntrada();
-				LocalTime lHoraSalida = empleado.getDatoEmpresarial().getHoraSalida();
-				
-				LocalDateTime lFechaHoraEntrada = fecha.atTime(lHoraEntrada);
-				LocalDateTime lFechaHoraSalida = fecha.atTime(lHoraSalida);
-				
-				Asistencia asistencia = new Asistencia();
-				asistencia.setEmpleado(empleado);
-				asistencia.setStatus(statusObligatorio);
-				asistencia.setFecha(fecha);
-				asistencia.setFechaEntrada(lFechaHoraEntrada);
-				asistencia.setFechaSalida(lFechaHoraSalida);
-				
-				asistenciaDAO.guardar(asistencia);
+				this.generarDescanso(fecha, empleado, statusObligatorio);
 			}
 			
 			
@@ -90,14 +74,13 @@ public class DiaNoLaboralBL {
 	}
 	
 	private void generarDescansosNoObligatorios(LocalDate fecha) {
-		AsistenciaDAO asistenciaDAO;
+		
 		AsistenciaStatusDAO statusAsistenciaDAO;
 		AsistenciaStatus statusNoObligatorio;
 		EmpleadoBL empleadoBO;
 		List<Empleado> empleados;
 		
 		try {
-			asistenciaDAO = new AsistenciaDAO();
 			statusAsistenciaDAO = new AsistenciaStatusDAO();
 			statusNoObligatorio = statusAsistenciaDAO.buscarPorCodigo(AsistenciaStatus.ST_REG_DESCANSO_NO_OBLIGATORIO);
 			
@@ -107,25 +90,47 @@ public class DiaNoLaboralBL {
 			
 			for(Empleado empleado : empleados) {
 				
-				LocalTime lHoraEntrada = empleado.getDatoEmpresarial().getHoraEntrada();
-				LocalTime lHoraSalida = empleado.getDatoEmpresarial().getHoraSalida();
+				this.generarDescanso(fecha, empleado, statusNoObligatorio);
 				
-				LocalDateTime lFechaHoraEntrada = fecha.atTime(lHoraEntrada);
-				LocalDateTime lFechaHoraSalida = fecha.atTime(lHoraSalida);
-				
-				Asistencia asistencia = new Asistencia();
-				asistencia.setEmpleado(empleado);
-				asistencia.setStatus(statusNoObligatorio);
-				asistencia.setFecha(fecha);
-				asistencia.setFechaEntrada(lFechaHoraEntrada);
-				asistencia.setFechaSalida(lFechaHoraSalida);
-				
-				asistenciaDAO.guardar(asistencia);
 			}
 			
 		} catch(Exception ex) {
 			log.error("Problema para generar los registros de descanso en día NO obligatorio...", ex);
 		}
 	}
-
+	
+	private void generarDescanso(LocalDate fecha, Empleado empleado, AsistenciaStatus status) {
+		AsistenciaDAO asistenciaDAO;
+		
+		try {
+			asistenciaDAO = new AsistenciaDAO();
+			Optional<Asistencia> registro = asistenciaDAO.buscar(empleado, fecha);
+			if(registro.isPresent())
+				throw new SGPException(String.format("El empleado ya cuenta con un registro de asistencia: %s, %s, %s",
+						empleado.getNumero(), fecha, registro.get().getStatus().getDescripcion()));
+			
+			if(empleado.getDatoEmpresarial().getHoraEntrada() == null)
+				throw new SGPException("El empleado debe tener configurada su hora de entrada.");
+			
+			if(empleado.getDatoEmpresarial().getHoraSalida() == null)
+				throw new SGPException("El empleado debe tener configurada su hora de salida.");
+			
+			LocalTime lHoraEntrada = empleado.getDatoEmpresarial().getHoraEntrada();
+			LocalTime lHoraSalida = empleado.getDatoEmpresarial().getHoraSalida();
+			
+			LocalDateTime lFechaHoraEntrada = fecha.atTime(lHoraEntrada);
+			LocalDateTime lFechaHoraSalida = fecha.atTime(lHoraSalida);
+			
+			Asistencia asistencia = new Asistencia();
+			asistencia.setEmpleado(empleado);
+			asistencia.setStatus(status);
+			asistencia.setFecha(fecha);
+			asistencia.setFechaEntrada(lFechaHoraEntrada);
+			asistencia.setFechaSalida(lFechaHoraSalida);
+			
+			asistenciaDAO.guardar(asistencia);
+		} catch(Exception ex) {
+			log.error("Problema para generar el registro de descanso del empleado...", ex);
+		}
+	}
 }
