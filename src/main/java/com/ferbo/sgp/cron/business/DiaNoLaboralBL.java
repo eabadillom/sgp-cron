@@ -129,6 +129,9 @@ public class DiaNoLaboralBL {
 			asistencia.setFechaSalida(lFechaHoraSalida);
 			
 			asistenciaDAO.guardar(asistencia);
+			
+		} catch(SGPException ex) {
+			log.warn("{}", ex.getMessage());
 		} catch(Exception ex) {
 			log.error("Problema para generar el registro de descanso del empleado...", ex);
 		}
