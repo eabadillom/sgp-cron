@@ -37,10 +37,10 @@ public class DiaNoLaboralBL {
 				if(dnl.getObligatorio().booleanValue()) {
 					this.generarDescansosObligatorios(dnl.getFecha()); //Se trata de un día OBLIGATORIO.
 				} else {
-					this.generarDescansosNoObligatorios(dnl.getFecha()); //SE trata de un día NO OBLIGATORIO.
+					this.generarDescansosNoObligatorios(dnl.getFecha()); //Se trata de un día NO OBLIGATORIO.
 				}
 			});
-			
+			log.info("La fecha {} está registrada como día laboral. Fin del proceso.", fecha);
 		} catch(Exception ex) {
 			throw new SGPException("Problema con el registro de días de descanso...", ex);
 		}

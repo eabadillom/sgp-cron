@@ -18,6 +18,11 @@ import com.ferbo.sgp.core.model.Empleado;
 import com.ferbo.sgp.core.model.Pais;
 import com.ferbo.sgp.tools.exceptions.SGPException;
 
+/**El Job corre a las 00:15 hrs todos los días. Determina las ausencias del día anterior (T-1).
+ * En caso de que el trabajador deba presentarse a laborar y no tenga registro de asistencia
+ * (de cualquier status), este Job deberá agregar en DET_REGISTRO la información con status
+ * AUSENCIA (F).
+ */
 public class DiaDescansoBL {
 	
 	private static final Logger log = LogManager.getLogger(DiaDescansoBL.class);
@@ -67,8 +72,10 @@ public class DiaDescansoBL {
 		
 		esDiaDescanso = empleadoBO.esDiaDescanso(empleado, fecha);
 		
-		if(esDiaDescanso == false)
+		if(esDiaDescanso == false) {
+			log.info("El empleado {} debe presentarse a laborar el día {}", empleado.getNumero(), fecha);
 			return;
+		}
 		
 		try {
 			
