@@ -31,8 +31,6 @@ public class AusenciasBL {
 		DiaNoLaboralDAO dnlDAO;
 		
 		try {
-			log.info("Inicia el proceso para generar los registros de ausencias");
-			
 			paisDAO = new PaisDAO();
 			pais = paisDAO.buscarPorClave("MX");
 			
@@ -51,8 +49,6 @@ public class AusenciasBL {
 			for(Empleado empleado: empleados) {
 				this.generarRegistro(fecha, empleado);
 			}
-			
-			log.info("Finaliza el proceso para generar los registros de ausencias");
 		} catch(SGPException ex) {
 			log.warn("Problema al momento de generar las ausencias de los empleados:  " + ex.getMessage());
 		} catch(Exception ex) {
@@ -73,14 +69,13 @@ public class AusenciasBL {
 			empleadoBO = new EmpleadoBL();
 			
 			if(empleadoBO.esDiaDescanso(empleado, fecha)) {
-				log.info("El empleado {} {} {} tiene asignado su día de descanso.",
-        				empleado.getNombre(), empleado.getPrimerApellido(), empleado.getSegundoApellido());
+				log.info("El empleado {} tiene asignado su día de descanso: {}", empleado.getNumero(), fecha);
         		return;
 			}
 			
 			asistenciaDAO = new AsistenciaDAO();
 			if(asistenciaDAO.buscar(empleado, fecha).isPresent()) {
-				log.error("El empleado ya cuenta con registro de asistencia. No se generará registro.");
+				log.error("El empleado {} ya cuenta con registro de asistencia: {}. No se generará registro.", empleado.getNumero(), fecha);
 				return;
 			}
 			
